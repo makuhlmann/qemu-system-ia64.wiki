@@ -31,15 +31,15 @@
 - For the 2003 version, use either a Merced or Madison CPU: `-cpu merced` or no CPU flag for Madison
 - Windows XP can only use up to 2 CPUs due to artificial licensing limitations
 
-## Windows Server 2003
+### Windows Server 2003
 
 - If you use RTM (no Service Pack), use a Merced or Madison CPU: `-cpu merced` or no CPU flag for Madison
 
-## Windows Server 2008
+### Windows Server 2008
 
 - To be tested
 
-## Windows Server 2008 R2
+### Windows Server 2008 R2
 
 - To be tested
 - The SCSI controller is not supported. Enable AHCI (`-machine ia64-vpc,i8042=off,ahci=on`) and set the interface of the HDDs and CDs to 'ide' by appending `,if=ide` to the `-drive` parameter value
