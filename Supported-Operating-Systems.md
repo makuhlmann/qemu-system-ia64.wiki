@@ -5,7 +5,7 @@
 | **Windows - Retail Releases** |
 | Windows XP 64-bit Edition, Version 2002 | NT 5.1.2600 | ✅ Yes | Max 2 CPUs, Merced CPU recommended | - |
 | Windows XP 64-bit Edition, Version 2003 | NT 5.2.3790 | ✅ Yes | Max 2 CPUs, Madison CPU recommended | - |
-| Windows Server 2003 for 64-bit Itanium-based Systems | NT 5.2.3790 | ✅ Yes | Madison CPU recommended for RTM release | - |
+| Windows Server 2003 for 64-bit Itanium-based Systems | NT 5.2.3790 | ❗ Limited | Madison CPU recommended for RTM, SP1+ is broken (see [#10](https://github.com/makuhlmann/qemu-system-ia64/issues/10)) | - |
 | Windows Server 2008 for Itanium-Based Systems | NT 6.0.600x | ❓ Untested | - | - |
 | Windows Server 2008 R2 for Itanium-Based Systems | NT 6.1.760x | ❓ Untested | - | - |
 | **Windows - Beta Releases** |
