@@ -1,0 +1,37 @@
+# Windows
+
+| OS | Kernel | Supported | Notes | Build |
+| --- | --- | --- | --- | --- |
+| **Windows - Retail Releases** |
+| Windows XP 64-bit Edition, Version 2002 | NT 5.1.2600 | ✅ Yes | Max 2 CPUs, Merced CPU recommended | - |
+| Windows XP 64-bit Edition, Version 2003 | NT 5.2.3790 | ✅ Yes | Max 2 CPUs, Madison CPU recommended | - |
+| Windows Server 2003 for 64-bit Itanium-based Systems | NT 5.2.3790 | ✅ Yes | Madison CPU recommended for RTM release | - |
+| Windows Server 2008 for Itanium-Based Systems | NT 6.0.600x | ❓ Untested | - | - |
+| Windows Server 2008 R2 for Itanium-Based Systems | NT 6.1.760x | ❓ Untested | - | - |
+| **Windows - Beta Releases** |
+| Windows Advanced Server Limited Edition, Version 1.0 | NT 5.1.2462 | ✅ Yes | Merced CPU recommended | - |
+| Windows Advanced Server Limited Edition, Version 1.1 | NT 5.1.3590 | ❓ Untested | - | - |
+| Windows Advanced Server Limited Edition, Version 1.2 | NT 5.2.3663 | ❓ Untested | - | - |
+| Windows Longhorn Client Preview | NT 6.0.4051 | ❓ Untested | - | - |
+| Windows Longhorn Client Preview 2 | NT 6.0.4074 | ❓ Untested | - | - |
+| Windows Server 2008 Beta 2 | NT 6.0.5384.4 | ❓ Untested | - | - |
+| Windows Server 2008 Beta 3 | NT 6.0.6001.16510 | ❓ Untested | - | - |
+| Windows Server 2008 R2 Beta | NT 6.1.7000 | ❓ Untested | - | - |
+| Windows Server 2008 R2 Release Candidate | NT 6.1.7100 | ❓ Untested | - | - |
+
+## Recommended hardware
+
+### All Windows versions:
+
+
+### Windows XP
+
+- Disable the PS/2 controller for better mouse input via USB: `-machine ia64-vpc,i8042=off`
+- For the 2002 version, use a Merced CPU for best compatibility: `-cpu merced`
+- For the 2003 version, use either a Merced or Madison CPU: `-cpu merced` or no CPU flag for Madison
+- Windows XP can only use up to 2 CPUs due to artificial licensing limitations
+
+## Windows Server 2003
+
+- Disable the PS/2 controller for better mouse input via USB: `-machine ia64-vpc,i8042=off`
+- If you use RTM (no Service Pack), use a Merced or Madison CPU: `-cpu merced` or no CPU flag for Madison
