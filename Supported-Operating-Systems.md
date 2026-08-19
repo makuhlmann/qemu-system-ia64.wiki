@@ -7,7 +7,7 @@
 | Windows XP 64-bit Edition, Version 2003 | NT 5.2.3790 | ✅ Yes | - | - |
 | Windows Server 2003 for 64-bit Itanium-based Systems | NT 5.2.3790 | ❗ Limited | SP1+ is broken (see [#10](https://github.com/makuhlmann/qemu-system-ia64/issues/10)) | - |
 | Windows Server 2008 for Itanium-Based Systems | NT 6.0.600x | ❓ Untested | - | - |
-| Windows Server 2008 R2 for Itanium-Based Systems | NT 6.1.760x | ❓ Untested | - | - |
+| Windows Server 2008 R2 for Itanium-Based Systems | NT 6.1.760x | ✅ Yes | - | - |
 | **Windows - Beta Releases** |
 | Windows Advanced Server Limited Edition, Version 1.0 | NT 5.1.2462 | ✅ Yes | | - |
 | Windows Advanced Server Limited Edition, Version 1.1 | NT 5.1.3590 | ❓ Untested | - | - |
@@ -28,12 +28,12 @@
 ### Windows XP
 
 - For the 2002 version, use a Merced CPU for best compatibility: `-cpu merced`
-- For the 2003 version, use either a Merced or Madison CPU: `-cpu merced` or no CPU flag for Madison
+- For the 2003 version, use either a Merced or Madison CPU: `-cpu merced` or `- cpu madison`
 - Windows XP can only use up to 2 CPUs due to artificial licensing limitations
 
 ### Windows Server 2003
 
-- If you use RTM (no Service Pack), use a Merced or Madison CPU: `-cpu merced` or no CPU flag for Madison
+- If you use RTM (no Service Pack), IA-32 execution is required. Use a Merced or Madison CPU: `-cpu merced` or `- cpu madison`
 
 ### Windows Server 2008
 
@@ -41,5 +41,6 @@
 
 ### Windows Server 2008 R2
 
-- To be tested
+- Use a Madison or Montecito CPU: `- cpu madison` or `-cpu montecito`
 - The SCSI controller is not supported. Enable AHCI (`-machine ia64-vpc,i8042=off,ahci=on`) and set the interface of the HDDs and CDs to 'ide' by appending `,if=ide` to the `-drive` parameter value
+- The default network controller is not supported. Use the 82545EM network adapter instead: `-nic model=e1000-82545em`
