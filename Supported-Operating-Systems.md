@@ -5,13 +5,13 @@
 | **Windows - Retail Releases** |
 | Windows XP 64-bit Edition, Version 2002 | NT 5.1.2600 | ✅ Yes | - | - |
 | Windows XP 64-bit Edition, Version 2003 | NT 5.2.3790 | ✅ Yes | - | - |
-| Windows Server 2003 for 64-bit Itanium-based Systems | NT 5.2.3790 | ❗ Limited | SP1+ is broken (see [#10](https://github.com/makuhlmann/qemu-system-ia64/issues/10)) | - |
+| Windows Server 2003 for 64-bit Itanium-based Systems | NT 5.2.3790 | ❗ Limited | SP1+ does not boot (see [#10](https://github.com/makuhlmann/qemu-system-ia64/issues/10)) | - |
 | Windows Server 2008 for Itanium-Based Systems | NT 6.0.600x | ❓ Untested | - | - |
 | Windows Server 2008 R2 for Itanium-Based Systems | NT 6.1.760x | ✅ Yes | - | - |
 | **Windows - Beta Releases** |
 | Windows Advanced Server Limited Edition, Version 1.0 | NT 5.1.2462 | ✅ Yes | | - |
 | Windows Advanced Server Limited Edition, Version 1.1 | NT 5.1.3590 | ❓ Untested | - | - |
-| Windows Advanced Server Limited Edition, Version 1.2 | NT 5.2.3663 | ❓ Untested | - | - |
+| Windows Advanced Server Limited Edition, Version 1.2 | NT 5.2.3663 | ❌ Broken | Does not boot (see [#11](https://github.com/makuhlmann/qemu-system-ia64/issues/11)) | - |
 | Windows Longhorn Client Preview | NT 6.0.4051 | ❓ Untested | - | - |
 | Windows Longhorn Client Preview 2 | NT 6.0.4074 | ❓ Untested | - | - |
 | Windows Server 2008 Beta 2 | NT 6.0.5384.4 | ❓ Untested | - | - |
