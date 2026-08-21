@@ -3,21 +3,21 @@
 | OS | Kernel | Supported | Notes | Build |
 | --- | --- | --- | --- | --- |
 | **Windows - Retail Releases** |
-| Windows XP 64-bit Edition, Version 2002 | NT 5.1.2600 | ✅ Yes | - | - |
-| Windows XP 64-bit Edition, Version 2003 | NT 5.2.3790 | ✅ Yes | - | - |
-| Windows Server 2003 for 64-bit Itanium-based Systems | NT 5.2.3790 | ❗ Limited | SP1+ does not boot (see [#10](https://github.com/makuhlmann/qemu-system-ia64/issues/10)) | - |
-| Windows Server 2008 for Itanium-Based Systems | NT 6.0.600x | ❓ Untested | - | - |
-| Windows Server 2008 R2 for Itanium-Based Systems | NT 6.1.760x | ✅ Yes | - | - |
+| Windows XP 64-bit Edition, Version 2002 | 5.1.2600 | ✅ Yes | - | r270 |
+| Windows XP 64-bit Edition, Version 2003 | 5.2.3790 | ✅ Yes | - | r270 |
+| Windows Server 2003 for 64-bit Itanium-based Systems | 5.2.3790 | ✅ Yes | - | r270 |
+| Windows Server 2008 for Itanium-Based Systems | 6.0.600x | ❓ Untested | - | - |
+| Windows Server 2008 R2 for Itanium-Based Systems | 6.1.760x | ✅ Yes | - | r270 |
 | **Windows - Beta Releases** |
-| Windows Advanced Server Limited Edition, Version 1.0 | NT 5.1.2462 | ✅ Yes | | - |
-| Windows Advanced Server Limited Edition, Version 1.1 | NT 5.1.3590 | ❓ Untested | - | - |
-| Windows Advanced Server Limited Edition, Version 1.2 | NT 5.2.3663 | ❌ Broken | Does not boot (see [#11](https://github.com/makuhlmann/qemu-system-ia64/issues/11)) | - |
-| Windows Longhorn Client Preview | NT 6.0.4051 | ❓ Untested | - | - |
-| Windows Longhorn Client Preview 2 | NT 6.0.4074 | ❓ Untested | - | - |
-| Windows Server 2008 Beta 2 | NT 6.0.5384.4 | ❓ Untested | - | - |
-| Windows Server 2008 Beta 3 | NT 6.0.6001.16510 | ❓ Untested | - | - |
-| Windows Server 2008 R2 Beta | NT 6.1.7000 | ❓ Untested | - | - |
-| Windows Server 2008 R2 Release Candidate | NT 6.1.7100 | ❓ Untested | - | - |
+| Windows Advanced Server Limited Edition, Version 1.0 | 5.1.2462 | ✅ Yes | | r270 |
+| Windows Advanced Server Limited Edition, Version 1.1 | 5.1.3590 | ✅ Yes | - | r270 |
+| Windows Advanced Server Limited Edition, Version 1.2 | 5.2.3663 | ❌ Broken | Does not boot (see [#11](https://github.com/makuhlmann/qemu-system-ia64/issues/11)) | - |
+| Windows Longhorn Client Preview | 6.0.4051 | ❓ Untested | - | - |
+| Windows Longhorn Client Preview 2 | 6.0.4074 | ❓ Untested | - | - |
+| Windows Server 2008 Beta 2 | 6.0.5384.4 | ❓ Untested | - | - |
+| Windows Server 2008 Beta 3 | 6.0.6001.16510 | ❓ Untested | - | - |
+| Windows Server 2008 R2 Beta | 6.1.7000 | ❓ Untested | - | - |
+| Windows Server 2008 R2 Release Candidate | 6.1.7100 | ❓ Untested | - | - |
 
 ## Recommended hardware
 
@@ -33,7 +33,7 @@
 
 ### Windows Server 2003
 
-- If you use RTM (no Service Pack), IA-32 execution is required. Use a Merced or Madison CPU: `-cpu merced` or `- cpu madison`
+- If you use RTM (no Service Pack), IA-32 execution is recommended during the setup phase. Use a Merced or Madison CPU: `-cpu merced` or `- cpu madison`
 
 ### Windows Server 2008
 
@@ -42,5 +42,90 @@
 ### Windows Server 2008 R2
 
 - Use a Madison or Montecito CPU: `- cpu madison` or `-cpu montecito`
-- The SCSI controller is not supported. Enable AHCI (`-machine ia64-vpc,i8042=off,ahci=on`) and set the interface of the HDDs and CDs to 'ide' by appending `,if=ide` to the `-drive` parameter value
-- The default network controller is not supported. Use the 82545EM network adapter instead: `-nic model=e1000-82545em`
+- The OS does not ship drivers for the SCSI controller. Enable AHCI instead (`-machine ia64-vpc,i8042=off,ahci=on`) and set the interface of the HDDs and CDs to 'ide' by appending `,if=ide` to the `-drive` parameter value
+- The OS does not ship drivers for the default network controller. Use the 82545EM network adapter instead: `-nic model=e1000-82545em`
+
+### Windows Advanced Server Limited Edition, Version 1.0
+
+- Known issue: ATI Rage 128 PRO 2D hardware acceleration does not work with the included beta driver, Windows falls back to software rendering
+
+### Windows Advanced Server Limited Edition, Version 1.1
+
+- Known issue: publically available ISOs are not official and may not boot. When that happens, run the setup loader via `fs0:\IA64\SETUPLDR.EFI` from the EFI shell to start the installation.
+
+# Linux
+
+| OS | Kernel | Supported | Notes | Build |
+| --- | --- | --- | --- | --- |
+| **Debian** |
+| Debian 3.0 (Woody) | 2.4.18 | ✅ Yes | - | r270 |
+| Debian 3.1 (Sarge) | 2.6.8 | ✅ Yes | X Server Partially tested | r270 |
+| Debian 4 (Etch) | 2.6.24 | ❓ Untested | - | - |
+| Debian 5 (Lenny) | 2.6.26 | ❓ Untested | - | - |
+| Debian 6 (Squeeze) | 2.6.32 | ❓ Untested | - | - |
+| Debian 7 (Wheezy) | 3.2 | ❓ Untested | - | - |
+| **Red Hat** |
+| Red Hat Linux 7.x | 2.x.x | ❓ Untested | - | - |
+| Red Hat Enterprise Linux 2.x | 2.4.9 | ❓ Untested | - | - |
+| Red Hat Enterprise Linux 3 | 2.4.21 | ❓ Untested | - | - |
+| Red Hat Enterprise Linux 4 | 2.6.9 | ❓ Untested | - | - |
+| Red Hat Enterprise Linux 5 | 2.6.18 | ❓ Untested | - | - |
+| **SUSE Linux** |
+| SuSE Linux 7.2 | 2.x.x | ❓ Untested | - | - |
+| SUSE Linux Enterprise 8 | 2.4.21 | ❓ Untested | - | - |
+| SUSE Linux Enterprise 9 | 2.6.5 | ❓ Untested | - | - |
+| SUSE Linux Enterprise 10 | 2.6.16 | ❓ Untested | - | - |
+| SUSE Linux Enterprise 11 | 3.0 | ❓ Untested | - | - |
+| **Ubuntu** |
+| 5.10 Breezy Badger | 2.6.12 | ❓ Untested | - | - |
+| 6.06 LTS Dapper Drake | 2.6.15 | ❓ Untested | - | - |
+| 8.04 LTS Hardy Heron | 2.6.24 | ❓ Untested | - | - |
+| 10.04 LTS Lucid Lynx | 2.6.32 | ❓ Untested | - | - |
+| **Other** |
+| Debian Testing ([2024-06 Snapshot](https://snapshot.debian.org/archive/debian-ports/20240608T194259Z/)) | - | ❓ Untested | ? | - |
+| Gentoo (TBD) | ? | ❓ Untested | - | - |
+| T2 SDE Linux | ? | ❓ Untested | - | - |
+
+## Recommended hardware
+
+### Debian 3.x (Woody & Sarge)
+
+- Known issue: Debian 3.x may not boot (SCSI) or display graphics (ATI) when using more than ~3.25 GB of RAM
+- Known issue: Some games coming with Debian crash or display wrong colours. This is not an emulation bug, but a bug in the games.
+- USB support and absolute input support is limited, make sure to keep PS/2 (i8042) enabled.
+- When installing the Debian 3.0 X Server, use the r128 driver with the ATI Rage 128 PRO and mouse input via /dev/psaux
+
+# Unix and others
+
+| OS | Kernel | Supported | Notes | Build |
+| --- | --- | --- | --- | --- |
+| **HP-UX** |
+| HP-UX 11i v1.5 (11.20) | - | ❓ Untested | - | - |
+| HP-UX 11i v1.6 (11.22) | - | ❓ Untested | - | - |
+| HP-UX 11i v2 (11.23) | - | ❓ Untested | - | - |
+| HP-UX 11i v3 (11.31) | - | ❓ Untested | - | - |
+| **FreeBSD** |
+| FreeBSD 5.x | - | ❓ Untested | - | - |
+| FreeBSD 6.x | - | ❓ Untested | - | - |
+| FreeBSD 7.x | - | ❓ Untested | - | - |
+| FreeBSD 8.x | - | ❓ Untested | - | - |
+| FreeBSD 9.x | - | ❓ Untested | - | - |
+| FreeBSD 10.x | - | ❓ Untested | - | - |
+| **AIX** |
+| AIX 5L Beta | - | ❓ Untested | - | - |
+| **OpenVMS** |
+| OpenVMS 8.x | - | ❓ Untested | - | - |
+
+# Testing criteria
+
+An OS is considered supported when it fulfils these criteria:
+- The installation media boots without major workarounds
+- The installation with default components (+ GUI if applicable) succeeds without major workarounds
+- The installed OS boots without crashing
+- The desktop (if present) can render at 800x600x24 minimum (depending on settings) using the ATI or Standard graphics
+- The machine can connect to a network
+- All included standard applications (including IA-32 and PA-RISC apps if present) run without errors or crashing
+
+The OS must NOT:
+- Run on every hardware combination available
+- Be able to create EFI boot partitions on its own (on later HP hardware, this was for example done via Smart Setup or the EFI menu)
