@@ -6,12 +6,12 @@
 | Windows XP 64-bit Edition, Version 2002 | 5.1.2600 | ✅ Yes | - | r270 |
 | Windows XP 64-bit Edition, Version 2003 | 5.2.3790 | ✅ Yes | - | r270 |
 | Windows Server 2003 for 64-bit Itanium-based Systems | 5.2.3790 | ✅ Yes | - | r270 |
-| Windows Server 2008 for Itanium-Based Systems | 6.0.600x | ❓ Untested | - | - |
+| Windows Server 2008 for Itanium-Based Systems | 6.0.600x | ✅ Yes | - | r270 |
 | Windows Server 2008 R2 for Itanium-Based Systems | 6.1.760x | ✅ Yes | - | r270 |
 | **Windows - Beta Releases** |
 | Windows Advanced Server Limited Edition, Version 1.0 | 5.1.2462 | ✅ Yes | | r270 |
 | Windows Advanced Server Limited Edition, Version 1.1 | 5.1.3590 | ✅ Yes | - | r270 |
-| Windows Advanced Server Limited Edition, Version 1.2 | 5.2.3663 | ❌ Broken | Does not boot (see [#11](https://github.com/makuhlmann/qemu-system-ia64/issues/11)) | - |
+| Windows Advanced Server Limited Edition, Version 1.2 | 5.2.3663 | ❌ Broken | Does not boot (see [#11](https://github.com/makuhlmann/qemu-system-ia64/issues/11)) | r270 |
 | Windows Longhorn Client Preview | 6.0.4051 | ❓ Untested | - | - |
 | Windows Longhorn Client Preview 2 | 6.0.4074 | ❓ Untested | - | - |
 | Windows Server 2008 Beta 2 | 6.0.5384.4 | ❓ Untested | - | - |
@@ -33,25 +33,27 @@
 
 ### Windows Server 2003
 
-- If you use RTM (no Service Pack), IA-32 execution is recommended during the setup phase. Use a Merced or Madison CPU: `-cpu merced` or `- cpu madison`
+- If you use RTM (no Service Pack), a CPU with IA-32 execution (Merced or Madison) is recommended during the setup phase: `-cpu merced` or `- cpu madison`
 
 ### Windows Server 2008
 
-- To be tested
+- Use a Madison or Montecito CPU: `-cpu madison` or `-cpu montecito`
+- The OS does not ship drivers for the default network controller. Use the PRO/1000 MT network adapter instead: `-nic model=e1000`
 
 ### Windows Server 2008 R2
 
-- Use a Madison or Montecito CPU: `- cpu madison` or `-cpu montecito`
-- The OS does not ship drivers for the SCSI controller. Enable AHCI instead (`-machine ia64-vpc,i8042=off,ahci=on`) and set the interface of the HDDs and CDs to 'ide' by appending `,if=ide` to the `-drive` parameter value
+- Use a Madison or Montecito CPU: `-cpu madison` or `-cpu montecito`
 - The OS does not ship drivers for the default network controller. Use the 82545EM network adapter instead: `-nic model=e1000-82545em`
+- The OS does not ship drivers for the SCSI controller. Enable AHCI instead (`-machine ia64-vpc,i8042=off,ahci=on`) and set the interface of the HDDs and CDs to 'ide' by appending `,if=ide` to the `-drive` parameter value
 
 ### Windows Advanced Server Limited Edition, Version 1.0
 
+- Use a Merced CPU for best compatibility: `-cpu merced`
 - Known issue: ATI Rage 128 PRO 2D hardware acceleration does not work with the included beta driver, Windows falls back to software rendering
 
 ### Windows Advanced Server Limited Edition, Version 1.1
 
-- Known issue: publically available ISOs are not official and may not boot. When that happens, run the setup loader via `fs0:\IA64\SETUPLDR.EFI` from the EFI shell to start the installation.
+- Known issue: publically available ISOs are not official and may not boot. When that happens, try running the setup loader manually via `fs0:\IA64\SETUPLDR.EFI` from the EFI shell to start the installation.
 
 # Linux
 
