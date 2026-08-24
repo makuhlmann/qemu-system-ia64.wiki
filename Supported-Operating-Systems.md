@@ -12,7 +12,12 @@
 | Windows Advanced Server Limited Edition, Version 1.0 | 5.1.2462 | ✅ Yes | | r270 |
 | Windows Advanced Server Limited Edition, Version 1.1 | 5.1.3590 | ✅ Yes | - | r270 |
 | Windows Advanced Server Limited Edition, Version 1.2 | 5.2.3663 | ❌ Broken | Does not boot (see [#11](https://github.com/makuhlmann/qemu-system-ia64/issues/11)) | r270 |
+| Windows Server 2003 Release Candidate 2 | 5.2.3718 | ❓ Untested | - | - |
+| Windows XP 64-Bit Edition, Version 2003 - build 3787 | 5.2.3787 | ❓ Untested | - | - |
+| Windows Server 2003 - build 3787 | 5.2.3787 | ❓ Untested | - | - |
+| Windows Longhorn - build 4033 (idx01) | 6.0.4033 | ❌ Broken | Does not boot (see [#15](https://github.com/makuhlmann/qemu-system-ia64/issues/15)) | r270 |
 | Windows Longhorn Client Preview | 6.0.4051 | ❓ Untested | - | - |
+| Windows Longhorn - build 4067 (idx01) | 6.0.4067 | ❓ Untested | - | - |
 | Windows Longhorn Client Preview 2 | 6.0.4074 | ❓ Untested | - | - |
 | Windows Server 2008 Beta 2 | 6.0.5384.4 | ❓ Untested | - | - |
 | Windows Server 2008 Beta 3 | 6.0.6001.16510 | ❓ Untested | - | - |
