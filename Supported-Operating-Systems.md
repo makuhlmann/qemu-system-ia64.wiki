@@ -9,14 +9,14 @@
 | Windows Server 2008 for Itanium-Based Systems | 6.0.600x | ✅ Yes | - | r270 |
 | Windows Server 2008 R2 for Itanium-Based Systems | 6.1.760x | ✅ Yes | - | r270 |
 | **Windows - Beta Releases** |
-| Windows Advanced Server Limited Edition, Version 1.0 | 5.1.2462 | ✅ Yes | | r270 |
+| Windows Advanced Server Limited Edition, Version 1.0 | 5.1.2462 | ✅ Yes | - | r270 |
 | Windows Advanced Server Limited Edition, Version 1.1 | 5.1.3590 | ✅ Yes | - | r270 |
-| Windows Advanced Server Limited Edition, Version 1.2 | 5.2.3663 | ❌ Broken | Does not boot (see [#11](https://github.com/makuhlmann/qemu-system-ia64/issues/11)) | r270 |
+| Windows Advanced Server Limited Edition, Version 1.2 | 5.2.3663 | ✅ Yes | - | r383 |
 | Windows Server 2003 Release Candidate 2 | 5.2.3718 | ❓ Untested | - | - |
 | Windows XP 64-Bit Edition, Version 2003 - build 3787 | 5.2.3787 | ❓ Untested | - | - |
-| Windows Server 2003 - build 3787 | 5.2.3787 | ❓ Untested | - | - |
-| Windows Longhorn - build 4033 (idx01) | 6.0.4033 | ❌ Broken | Does not boot (see [#15](https://github.com/makuhlmann/qemu-system-ia64/issues/15)) | r270 |
-| Windows Longhorn Client Preview | 6.0.4051 | ❓ Untested | - | - |
+| Windows Server 2003 - build 3787 | 5.2.3787 | ❓ Untested | Installer boots | r383 |
+| Windows Longhorn - build 4033 (idx01) | 6.0.4033 | ❓ Untested | Installer boots | r383 |
+| Windows Longhorn Client Preview | 6.0.4051 | ✅ Yes | - | r383 |
 | Windows Longhorn - build 4067 (idx01) | 6.0.4067 | ❓ Untested | - | - |
 | Windows Longhorn Client Preview 2 | 6.0.4074 | ❓ Untested | - | - |
 | Windows Server 2008 Beta 2 | 6.0.5384.4 | ❓ Untested | - | - |
@@ -66,7 +66,7 @@
 | --- | --- | --- | --- | --- |
 | **Debian** |
 | Debian 3.0 (Woody) | 2.4.18 | ✅ Yes | - | r270 |
-| Debian 3.1 (Sarge) | 2.6.8 | ✅ Yes | X Server Partially tested | r270 |
+| Debian 3.1 (Sarge) | 2.6.8 | ✅ Yes | - | r383 |
 | Debian 4 (Etch) | 2.6.24 | ❓ Untested | - | - |
 | Debian 5 (Lenny) | 2.6.26 | ❓ Untested | - | - |
 | Debian 6 (Squeeze) | 2.6.32 | ❓ Untested | - | - |
@@ -97,7 +97,8 @@
 
 ### Debian 3.x (Woody & Sarge)
 
-- Known issue: Debian 3.x may not boot (SCSI) or display graphics (ATI) when using more than ~3.25 GB of RAM
+- Disable AGP to avoid graphical glitches when using a GUI: `-machine ia64-vpc,agp=off`
+- Known issue: Debian 3.x may not boot (SCSI) or display graphics when using more than ~3.25 GB of RAM
 - Known issue: Some games coming with Debian crash or display wrong colours. This is not an emulation bug, but a bug in the games.
 - USB support and absolute input support is limited, make sure to keep PS/2 (i8042) enabled.
 - When installing the Debian 3.0 X Server, use the r128 driver with the ATI Rage 128 PRO and mouse input via /dev/psaux
@@ -122,6 +123,20 @@
 | AIX 5L Beta | - | ❓ Untested | - | - |
 | **OpenVMS** |
 | OpenVMS 8.x | - | ❓ Untested | - | - |
+
+# Drivers
+
+Certain components may require the installation of drivers to work in a certain OS. This is a (likely incomplete) list of known good drivers:
+
+## NVIDIA Quadro2 Pro
+
+The **experimental** NVIDIA Quadro2 Pro can be enabled via the `vga=nv15gl` as of release r383.
+
+- NVIDIA Quadro2 Pro driver for Windows XP 64­‑bit edition (Version 2002)
+    - Download: https://ftp.hp.com/pub/softlib/software1/wk202/wk202en/nvidia_wxp64_2220.exe
+    - Version: 22.20
+    - Release Date: October 11, 2001
+    - Known issues: OpenGL 32-bit applications are not supported.  OpenGL applications must be compiled as 64-bit executables.
 
 # Testing criteria
 
