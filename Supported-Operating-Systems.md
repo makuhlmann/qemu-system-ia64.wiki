@@ -130,7 +130,7 @@ Certain components may require the installation of drivers to work in a certain 
 
 ## NVIDIA Quadro2 Pro
 
-The **experimental** NVIDIA Quadro2 Pro can be enabled via the `vga=nv15gl` as of release r383.
+The **experimental** NVIDIA Quadro2 Pro can be enabled via the `vga=nv15gl` flag as of release r383.
 
 - NVIDIA Quadro2 Pro driver for Windows XP 64­‑bit edition (Version 2002)
     - Download: https://ftp.hp.com/pub/softlib/software1/wk202/wk202en/nvidia_wxp64_2220.exe
